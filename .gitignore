@@ -1,0 +1,30 @@
+# Dependencies and framework output
+node_modules/
+.next/
+out/
+dist/
+coverage/
+.vercel/
+next-env.d.ts
+*.tsbuildinfo
+
+# Local environment and credentials
+.env*
+!.env.example
+.npmrc
+.aws/
+.ssh/
+credentials.json
+*service-account*.json
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local tooling and operating system files
+.agents/
+.codex/
+.idea/
+.vscode/
+.DS_Store
+*.log
