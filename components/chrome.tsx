@@ -1,30 +1,38 @@
 "use client";
 
+import { ThemeToggle } from "@/components/theme-toggle";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowUpRight, House, UserRound, BriefcaseBusiness, Mail } from "lucide-react";
+import { LayoutGroup, motion, useReducedMotion } from "framer-motion";
 
 const links = [
-  { label: "Home", href: "/", Icon: House },
-  { label: "About", href: "/about", Icon: UserRound },
-  { label: "Work", href: "/work", Icon: BriefcaseBusiness },
-  { label: "Contact", href: "/contact", Icon: Mail },
+  { label: "Home", href: "/" },
+  { label: "About", href: "/about" },
+  { label: "Work", href: "/work" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export function Header({ name, initials }: { name: string; initials: string }) {
   const pathname = usePathname();
+  const reduceMotion = useReducedMotion();
+
   return (
-    <header className="site-header">
-      <div className="shell header-inner">
-        <Link href="/" className="brand"><span className="brand-mark">{initials}</span><span>{name}</span></Link>
-        <nav aria-label="Main navigation">
-          {links.map(({ href, label, Icon }) => {
+    <header className="site-header shell">
+      <Link href="/" className="brand" aria-label={`${name} home`}>{initials}<span>.</span></Link>
+      <nav aria-label="Main navigation">
+        <LayoutGroup id="portfolio-navigation">
+          {links.map(({ href, label }) => {
             const active = pathname === href || (href !== "/" && pathname.startsWith(href + "/"));
-            return <Link key={href} href={href} aria-current={active ? "page" : undefined}><Icon size={15} aria-hidden="true" /><span>{label}</span></Link>;
+            return (
+              <Link key={href} href={href} aria-current={active ? (pathname === href ? "page" : "location") : undefined}>
+                <span>{label}</span>
+                {active && <motion.span className="nav-indicator" aria-hidden="true" layoutId={reduceMotion ? undefined : "active-link"} transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }} />}
+              </Link>
+            );
           })}
-        </nav>
-        <Link href="/contact" className="header-cta">Let’s talk <ArrowUpRight size={15} aria-hidden="true" /></Link>
-      </div>
+        </LayoutGroup>
+      </nav>
+      <ThemeToggle />
     </header>
   );
 }

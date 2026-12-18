@@ -1,0 +1,29 @@
+.section { margin: clamp(24px, 5vw, 52px) 0; }
+.kicker { color: var(--muted); font-size: .72rem; font-weight: 750; letter-spacing: .11em; text-transform: uppercase; }
+.section h2 { margin-block: 5px 8px; font-size: clamp(1.65rem, 4vw, 2.6rem); letter-spacing: -.045em; line-height: 1.12; }
+.lead { max-width: 63ch; color: var(--muted); }
+.figure { margin: 20px 0 0; }
+.figure figcaption { font-size: .75rem; color: var(--muted); margin-top: 8px; max-width: 70ch; }
+.preview { display: grid; grid-template-columns: minmax(185px,.82fr) minmax(0,1.3fr); overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: 17px; }
+.list { padding: clamp(14px, 2.3vw, 25px); }
+.market { font-size: .73rem; color: var(--muted); padding-bottom: 7px; }
+.list ol { margin: 0; padding: 0; list-style: none; }
+.list li { display: flex; align-items: center; gap: 10px; padding: 9px 6px; border-bottom: 1px solid var(--line); font-size: .84rem; }
+.list .active { color: var(--text); border-bottom-color: transparent; background: color-mix(in srgb, #67b992 15%, var(--surface)); border-radius: 7px; }
+.list small { display: block; color: var(--muted); }
+.index { border: 1px solid var(--line-hover); border-radius: 50%; width: 22px; height: 22px; flex: none; text-align: center; font-weight: 750; }
+.active .index { background: #99dfb6; color: #17352a; border-color: transparent; }
+.map { position: relative; min-height: 236px; background: #18322c; }
+.map svg { display: block; width: 100%; height: 100%; position: absolute; inset: 0; }
+.water { fill: none; stroke: #224b51; stroke-width: 40; }
+.streets { fill: none; stroke: #426157; stroke-width: 3; }
+.pins circle { fill: #2c4e43; stroke: #b8dacf; stroke-width: 1.5; }
+.map text { fill: #f1faf5; text-anchor: middle; font-size: 13px; font-weight: 750; }
+.halo { fill: #99dfb6; opacity: .24; }
+.selected circle { fill: #99dfb6; }
+.selected text { fill: #17352a; }
+.area { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); white-space: nowrap; border-radius: 99px; background: #f2fbf5; color: #183029; font-size: .7rem; font-weight: 750; padding: 6px 13px; }
+@media (max-width: 520px) {
+  .preview { grid-template-columns: minmax(0,1fr); }
+  .map { min-height: 180px; grid-row: 1; }
+}

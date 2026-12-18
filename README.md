@@ -1,6 +1,6 @@
 # Hussain Malik · Developer Portfolio
 
-Personal portfolio for Hussain Malik, a full-stack and mobile application developer based in Pakistan. The site includes a home page, a professional profile, contact and availability details, and case studies for Canoja, IOU Marker, and ShareGo.
+Personal portfolio for Hussain Malik, a full-stack and mobile application developer based in Pakistan. The site includes a responsive Bento Grid homepage, a professional profile, contact and availability details, and case studies for Canoja and IOU Marker. The appearance switch defaults to dark mode and remembers the selected theme in the browser.
 
 ## Technology stack
 
@@ -31,9 +31,9 @@ npm start
 
 ## Editing portfolio content
 
-Edit [lib/portfolio.ts](lib/portfolio.ts) to update your profile, contact links, résumé, and project details. Store approved public images and documents under `public/` and reference their public paths in the configuration.
+Edit [lib/portfolio.ts](lib/portfolio.ts) to update your profile, contact links, resume, and project details. Store approved public images and documents under `public/` and reference their public paths in the configuration.
 
-The site currently displays a monogram, labels missing contact details, and offers a downloadable plain-text résumé preview. Add your portrait, résumé PDF, contact details, and approved ShareGo screenshot before publishing. Use each project’s `individual` and `team` fields for verified contributions. Canoja uses its published product concept, and IOU Marker uses a screenshot of its public website.
+The portrait and resume PDF are included. Use each project’s `individual` and `context` fields to distinguish your contributions from the wider project scope. Canoja uses its published product concept, and IOU Marker uses a screenshot of its public website.
 
 ## Deploying to Vercel
 
@@ -43,3 +43,5 @@ The site currently displays a monogram, labels missing contact details, and offe
 4. Deploy and check the published pages, Open Graph metadata, and sitemap.
 
 `SITE_URL` sets the canonical origin for page metadata and the sitemap.
+
+Technology marks are bundled from [Simple Icons](https://simpleicons.org/).
