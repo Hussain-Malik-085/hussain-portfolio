@@ -1,0 +1,103 @@
+.page {
+  max-width: 1040px;
+  padding-inline: clamp(2px, 2.7vw, 34px);
+}
+
+:global(.site-frame):has(.page) {
+  min-height: min(630px, calc(100svh - 36px));
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .95fr);
+  gap: clamp(24px, 6.5vw, 90px);
+  align-items: center;
+  padding-block: clamp(28px, 6vw, 85px) clamp(38px, 7vw, 100px);
+}
+
+.intro h1 {
+  font-size: clamp(36px, 5.7vw, 67px);
+  font-weight: 760;
+  letter-spacing: -.06em;
+  line-height: 1.09;
+}
+
+.intro p {
+  max-width: 33ch;
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: clamp(15px, 1.8vw, 17px);
+  line-height: 1.65;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-top: 19px;
+}
+
+.meta > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.meta :global(.button),
+.methods :global(.copy-button) {
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  transition: background-color .18s ease;
+}
+
+.meta :global(.button):is(:hover, :focus-visible),
+.methods :global(.copy-button):is(:hover, :focus-visible),
+.methodLink:is(:hover, :focus-visible) {
+  background: var(--raised);
+  border-color: var(--line);
+}
+
+.methods h2 {
+  margin-bottom: 11px;
+  font-size: clamp(19px, 2vw, 23px);
+}
+
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.list li { border-top: 1px solid var(--line); padding-block: 3px; }
+.email { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 6px; }
+
+.methodLink {
+  min-width: 0;
+  min-height: 59px;
+  display: grid;
+  grid-template-columns: 19px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 6px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  transition: background-color .18s ease;
+}
+
+.email .methodLink { grid-template-columns: 19px minmax(0, 1fr); }
+.methodLink strong, .methodLink small { display: block; }
+.methodLink strong { font-size: 14px; font-weight: 730; line-height: 1.4; }
+.methodLink small { color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+.methodLink > svg { color: var(--muted); }
+.methods :global(.copy-button) { min-height: 38px; padding: 5px 8px; gap: 5px; }
+.methods :global(.copy-email) { min-width: 68px; }
+
+@media (max-width: 650px) {
+  :global(.site-frame):has(.page) { min-height: 0; }
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+}

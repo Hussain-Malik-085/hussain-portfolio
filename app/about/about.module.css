@@ -1,0 +1,125 @@
+.page {
+  max-width: 1040px;
+  margin-inline: auto;
+  padding-inline: clamp(2px, 2.7vw, 34px);
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, .85fr);
+  align-items: center;
+  gap: clamp(24px, 6vw, 82px);
+  padding-block: clamp(32px, 6vw, 82px) clamp(38px, 5.6vw, 76px);
+}
+
+.intro h1 {
+  margin-block: 12px 7px;
+  font-size: clamp(38px, 6.5vw, 76px);
+  line-height: 1.04;
+  letter-spacing: -.065em;
+}
+
+.role {
+  font-size: clamp(16px, 2vw, 22px);
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.lead {
+  max-width: 50ch;
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: clamp(15px, 1.6vw, 18px);
+  line-height: 1.65;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin-top: 23px;
+}
+
+.actions :global(.button),
+.secondary {
+  border-radius: 10px;
+  padding: 9px 13px;
+  color: var(--text);
+  transition: background-color .18s ease;
+}
+
+.actions :global(.button) {
+  border-color: var(--line);
+  background: var(--surface);
+}
+
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.actions :global(.button):is(:hover, :focus-visible),
+.secondary:is(:hover, :focus-visible),
+.projects a:is(:hover, :focus-visible) { background: var(--raised); }
+
+.portrait { width: min(100%, 314px); justify-self: end; }
+.portrait :global(.portrait) { width: 100%; }
+.portrait img { border-radius: clamp(13px, 2vw, 21px); }
+.portrait p { display: flex; align-items: center; gap: 6px; margin-top: 11px; color: var(--muted); font-size: 12px; }
+
+.section {
+  border-top: 1px solid var(--line);
+  padding-block: clamp(27px, 4vw, 47px);
+  scroll-margin-top: 18px;
+}
+
+.sectionHeader { margin-bottom: clamp(16px, 3vw, 31px); }
+.sectionHeader h2 { margin-top: 6px; font-size: clamp(26px, 4vw, 41px); letter-spacing: -.045em; }
+
+.journey, .projects { padding: 0; margin: 0; list-style: none; }
+.skillRow {
+  display: grid;
+  grid-template-columns: minmax(144px, 1fr) minmax(0, 3.15fr);
+  gap: 14px clamp(16px, 4vw, 48px);
+  align-items: start;
+}
+
+.entry { padding-block: clamp(20px, 3vw, 34px); text-align: left; }
+.entryHeader { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 7px 16px; align-items: baseline; }
+.entry:first-child { padding-top: 4px; }
+.skillRow + .skillRow { border-top: 1px solid var(--line); }
+.entry:last-child { padding-bottom: 0; }
+
+.date { color: var(--muted); font-size: clamp(11px, 1.5vw, 16px); font-weight: 730; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.entry h3 { font-size: clamp(18px, 2.35vw, 26px); text-wrap: pretty; }
+.description { max-width: 92ch; color: var(--muted); margin-top: 10px; font-size: clamp(15px, 1.6vw, 17px); line-height: 1.65; }
+.institution { margin-top: 11px; font-size: clamp(15px, 1.55vw, 17px); font-weight: 700; }
+
+.projects { display: grid; gap: clamp(14px, 2vw, 22px); margin: 22px 0 0; }
+.projectTitle { margin: 0; font-size: clamp(16px, 1.9vw, 19px); line-height: 1.35; font-weight: 730; letter-spacing: -.015em; }
+.projectTitle a { display: inline-block; padding: 3px 5px; margin-inline-start: -5px; border-radius: 6px; transition: background-color .18s ease; }
+.projects .description { margin-top: 7px; }
+
+.skillRow { padding-block: 16px; }
+.skillRow:first-child { padding-top: 3px; }
+.skillRow h3 { font-size: 15px; letter-spacing: -.015em; line-height: 1.55; }
+.skillRow :global(.technology-list) { margin: 0; gap: 7px 18px; }
+.skillRow :global(.technology-list li) { font-size: 14px; min-height: 28px; }
+
+@media (max-width: 720px) {
+  .hero { gap: 20px; }
+  .skillRow { grid-template-columns: minmax(125px, .85fr) minmax(0, 2.5fr); }
+}
+
+@media (max-width: 570px) {
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .portrait { justify-self: start; width: min(100%, 210px); }
+  .skillRow { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .entryHeader { gap: 6px 10px; }
+  .skillRow :global(.technology-list) { gap: 4px 13px; }
+}

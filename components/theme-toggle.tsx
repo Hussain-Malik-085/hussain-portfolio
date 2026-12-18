@@ -41,9 +41,11 @@ export function ThemeToggle() {
 
   return (
     <button type="button" className="theme-toggle" role="switch" aria-checked={light} aria-label="Light mode" onClick={toggle}>
-      <span className="theme-thumb" />
-      <Moon size={16} aria-hidden="true" />
-      <Sun size={17} aria-hidden="true" />
+      <span className="theme-track" aria-hidden="true">
+        <span className="theme-thumb" />
+        <Moon size={15} strokeWidth={1.75} />
+        <Sun size={15} strokeWidth={1.75} />
+      </span>
     </button>
   );
 }

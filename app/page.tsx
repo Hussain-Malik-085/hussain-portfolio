@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight, Github, Linkedin, Mail } from "lucide-react";
-import { Availability, Portrait, ProjectCard, ResumeLink, SkillList } from "@/components/portfolio";
+import { Portrait, ProjectCard, ResumeLink, SkillList } from "@/components/portfolio";
 import { experience, coreSkills, profile, projects } from "@/lib/portfolio";
 
 const channels = [
@@ -13,9 +13,9 @@ export default function Home() {
   return (
     <div className="shell bento">
       <section className="tile tile-intro" aria-labelledby="home-title">
-        <div className="intro-top">
-          <div className="identity"><h1 id="home-title">Hi, I’m {profile.name}.</h1><p>{profile.title}</p></div>
-          <Availability />
+        <div className="identity">
+          <h1 id="home-title">Hi, I’m {profile.name}.</h1>
+          <p>{profile.homepageTitle}</p>
         </div>
         <p className="intro-headline">{profile.homepageHeadline}</p>
         <p className="intro-copy">{profile.homepageIntro}</p>
@@ -48,7 +48,7 @@ export default function Home() {
       <ResumeLink tile />
       <section className="tile tile-contact">
         <Link href="/contact" className="tile-action">
-          <div><h2>Let’s build something together.</h2><p>{profile.workTypes}.</p></div>
+          <div><h2>Let’s build something together.</h2><p>Tell me what you’re working on.</p></div>
           <span className="round-arrow"><ArrowUpRight className="action-arrow" size={19} aria-hidden="true" /></span>
         </Link>
       </section>

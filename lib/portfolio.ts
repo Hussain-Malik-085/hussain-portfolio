@@ -7,19 +7,19 @@ export const profile = {
   name: "Hussain Malik",
   title: "Full-Stack & Mobile Application Developer",
   location: "Pakistan",
-  availability: "Open to remote work",
-  workTypes: "Remote full-time roles and freelance opportunities",
   education: {
     degree: "BS Computer Engineering",
     institution: "COMSATS University Islamabad",
     campus: "Lahore Campus",
     period: "Sep 2021 – Jul 2025",
   },
-  homepageHeadline: "I build iOS apps and the systems behind them.",
-  homepageIntro: "My work spans native iOS, React Native, web interfaces, and Node.js services, with a focus on agreements, payments, and location-based discovery.",
+  homepageTitle: "Full-Stack & Mobile App Developer",
+  homepageHeadline: "Have an idea? Let’s build it.",
+  homepageIntro: "I build reliable mobile and web applications, from the first screen to the backend. Whether you're starting something new or improving an existing product, I'm here to help.",
   introduction: "I build web and mobile applications. Based in Pakistan, I’m open to remote full-time and freelance opportunities.",
   bio: "I started with native iOS development and now build mobile and web products across the interface, backend, and integrations. I studied computer engineering, which gave me a foundation in how software and hardware work together.",
   email: "hussain.ce.com@gmail.com",
+  whatsapp: "+923366038129",
   github: "https://github.com/Hussain-Malik-085",
   linkedin: "https://www.linkedin.com/in/hussain-ce/",
   portrait: { src: "/images/hussain-malik.webp", alt: "Portrait of Hussain Malik" },
@@ -60,6 +60,11 @@ export const skillGroups: { label: string; skills: Skill[] }[] = [
       { name: "App Store Connect", icon: "appstore" },
       { name: "Google Play Console", icon: "googleplay" },
       { name: "Resend", icon: "resend" },
+      { name: "Intercom", icon: "intercom" },
+      { name: "AppsFlyer", icon: "appsflyer" },
+      { name: "Slack", icon: "slack" },
+      { name: "HubSpot", icon: "hubspot" },
+      { name: "RevenueCat", icon: "revenuecat" },
     ],
   },
   {
@@ -82,6 +87,7 @@ export type Project = {
   role: string;
   period: string;
   links: { label: string; url: string }[];
+  operatorUrl?: string;
   status: string;
   platforms: string;
   highlights: { title: string; detail: string }[];
@@ -104,6 +110,7 @@ export const projects: Project[] = [
     tagline: "Location-based discovery, business catalogs, and licensing information.",
     overview: "Canoja is a pre-launch platform for adult consumers and cannabis businesses. Its planned consumer experience connects local discovery with published licensing information. Operator tools support managing business profiles, products, and subscriptions, while administrative tools support data review and reporting.",
     links: [{ label: "Official website", url: "https://canoja.com/" }],
+    operatorUrl: "http://54.227.140.191/",
     status: "Pre-launch",
     platforms: "Mobile, web, backend",
     highlights: [

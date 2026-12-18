@@ -3,10 +3,6 @@ import Link from "next/link";
 import { ArrowDownToLine, ArrowUpRight, MapPin } from "lucide-react";
 import { profile, type Project, type Skill } from "@/lib/portfolio";
 
-export function Availability() {
-  return <span className="availability"><span aria-hidden="true" />{profile.availability}</span>;
-}
-
 export function Portrait({ compact = false }: { compact?: boolean }) {
   return (
     <figure className="portrait">
@@ -58,18 +54,52 @@ export function SkillList({ skills, compact = false }: { skills: Skill[]; compac
 }
 
 export function ProjectCard({ project, home = false }: { project: Project; home?: boolean }) {
+  const caseStudyUrl = `/work/${project.slug}`;
+  const publicLinks = project.links.map(({ label, url }) => ({
+    label: label === "Official website" ? "Website" : label === "Web application" ? "Web App" : label,
+    url,
+  }));
+  if (project.operatorUrl) publicLinks.push({ label: "Canoja Operators", url: project.operatorUrl });
+  const details = (
+    <>
+      <h2>{project.name}</h2>
+      <p className="project-role">{project.role}</p>
+      <p>{project.tagline}</p>
+    </>
+  );
+  const caseStudyLabel = (
+    <>View Case Study <ArrowUpRight className="action-arrow" size={16} aria-hidden="true" /></>
+  );
+
   return (
     <article className="tile project-card">
-      <Link href={`/work/${project.slug}`}>
-        <ProjectMedia project={project} />
-        <div className="project-info">
-          <h2>{project.name}</h2>
-          <p className="project-role">{project.role}</p>
-          <p>{project.tagline}</p>
-          {!home && <SkillList skills={project.stack.slice(0, 2).flatMap(({ skills }) => skills).slice(0, 4)} compact />}
-          <span className="project-action">View Case Study <ArrowUpRight className="action-arrow" size={16} aria-hidden="true" /></span>
+      {home ? (
+        <Link href={caseStudyUrl}>
+          <ProjectMedia project={project} />
+          <div className="project-info">
+            {details}
+            <span className="project-action">{caseStudyLabel}</span>
+          </div>
+        </Link>
+      ) : (
+        <div className="project-card-content">
+          <ProjectMedia project={project} />
+          <div className="project-info">
+            {details}
+            <SkillList skills={project.stack.slice(0, 2).flatMap(({ skills }) => skills).slice(0, 4)} compact />
+            <div className="project-links" role="group" aria-label={`${project.name} links`}>
+              {publicLinks.map(({ label, url }) => (
+                <a key={url} href={url} target="_blank" rel="noopener noreferrer" aria-label={`${project.name}: ${label} (opens in a new tab)`}>
+                  {label} <ArrowUpRight size={14} aria-hidden="true" />
+                </a>
+              ))}
+              <Link href={caseStudyUrl} className="project-action" aria-label={`View ${project.name} case study`}>
+                {caseStudyLabel}
+              </Link>
+            </div>
+          </div>
         </div>
-      </Link>
+      )}
     </article>
   );
 }
