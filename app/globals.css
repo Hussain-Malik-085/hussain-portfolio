@@ -104,7 +104,7 @@ nav a:is(:hover, [aria-current]) { color: var(--text); }
 .tile-portrait .portrait { width: min(100%, 196px); }
 
 .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 20px; }
-.project-card > a { display: flex; flex-direction: column; height: 100%; padding: 11px; border-radius: inherit; }
+.home-project-card-content { display: flex; flex-direction: column; height: 100%; padding: 11px; border-radius: inherit; }
 .project-card:has(a:is(:hover, :focus-visible)), a.tile:hover { border-color: var(--line-hover); }
 .bento .project-card { grid-column: span 6; }
 .tile-stack { grid-column: span 7; }
@@ -304,13 +304,40 @@ a.contact-row:hover { text-decoration: underline; text-underline-offset: 4px; }
 .footer-meta a { padding-inline: 5px; border-radius: 6px; transition: background-color .18s ease; }
 .footer-meta a:is(:hover, :focus-visible) { background: var(--surface); text-decoration: none; }
 .project-card { border-color: transparent; }
-.project-card > a { padding: clamp(12px, 1.7vw, 20px); }
+.home-project-card-content { padding: clamp(12px, 1.7vw, 20px); }
 .project-media { justify-items: center; }
 .project-card .project-media { height: clamp(185px, 24vw, 305px); }
 .project-card .project-media img { max-height: 100%; }
 .project-info { display: block; padding-inline: 0; }
 .project-info .project-role { color: var(--text); font-weight: 650; }
 .project-action { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; color: var(--accent-text); font-size: 13px; font-weight: 680; }
+.home-project-preview { display: block; border-radius: 12px; }
+.project-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 3px 5px;
+  margin: auto -5px 0;
+}
+
+.project-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 35px;
+  padding: 4px 5px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 650;
+  transition: background-color .18s ease;
+}
+
+.project-links a:is(:hover, :focus-visible) { background: var(--raised); }
+
+.project-links .project-action { margin-top: 0; }
+
+.home-project-card-content .project-links { padding-top: 8px; }
+.project-links a:hover .action-arrow { transform: none; }
 .technology-list-compact { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .technology-icon { flex: 0 0 16px; width: 16px; height: 16px; }
 

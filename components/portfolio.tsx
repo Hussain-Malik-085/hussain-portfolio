@@ -71,32 +71,36 @@ export function ProjectCard({ project, home = false }: { project: Project; home?
     <>View Case Study <ArrowUpRight className="action-arrow" size={16} aria-hidden="true" /></>
   );
 
+  const projectLinks = (
+    <div className="project-links" role="group" aria-label={`${project.name} links`}>
+      {publicLinks.map(({ label, url }) => (
+        <a key={url} href={url} target="_blank" rel="noopener noreferrer" aria-label={`${project.name}: ${label} (opens in a new tab)`}>
+          {label} <ArrowUpRight size={14} aria-hidden="true" />
+        </a>
+      ))}
+      <Link href={caseStudyUrl} className="project-action" aria-label={`View ${project.name} case study`}>
+        {caseStudyLabel}
+      </Link>
+    </div>
+  );
+
   return (
     <article className="tile project-card">
       {home ? (
-        <Link href={caseStudyUrl}>
-          <ProjectMedia project={project} />
-          <div className="project-info">
-            {details}
-            <span className="project-action">{caseStudyLabel}</span>
-          </div>
-        </Link>
+        <div className="home-project-card-content">
+          <Link href={caseStudyUrl} className="home-project-preview">
+            <ProjectMedia project={project} />
+            <div className="project-info">{details}</div>
+          </Link>
+          {projectLinks}
+        </div>
       ) : (
         <div className="project-card-content">
           <ProjectMedia project={project} />
           <div className="project-info">
             {details}
             <SkillList skills={project.stack.slice(0, 2).flatMap(({ skills }) => skills).slice(0, 4)} compact />
-            <div className="project-links" role="group" aria-label={`${project.name} links`}>
-              {publicLinks.map(({ label, url }) => (
-                <a key={url} href={url} target="_blank" rel="noopener noreferrer" aria-label={`${project.name}: ${label} (opens in a new tab)`}>
-                  {label} <ArrowUpRight size={14} aria-hidden="true" />
-                </a>
-              ))}
-              <Link href={caseStudyUrl} className="project-action" aria-label={`View ${project.name} case study`}>
-                {caseStudyLabel}
-              </Link>
-            </div>
+            {projectLinks}
           </div>
         </div>
       )}

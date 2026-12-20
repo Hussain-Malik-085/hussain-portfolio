@@ -60,30 +60,6 @@
   margin-block: 8px 10px;
 }
 
-.page :global(.project-links) {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 3px 5px;
-  margin: auto -5px 0;
-}
-
-.page :global(.project-links a) {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  min-height: 35px;
-  padding: 4px 5px;
-  border-radius: 7px;
-  font-size: 13px;
-  font-weight: 650;
-  transition: background-color .18s ease;
-}
-
-.page :global(.project-links a:is(:hover, :focus-visible)) { background: var(--raised); }
-
-.page :global(.project-action) { margin-top: 0; }
-
 .page :global(.project-card:hover .action-arrow) { transform: none; }
 
 @media (max-width: 600px) {
