@@ -13,7 +13,7 @@ export function Portrait({ compact = false }: { compact?: boolean }) {
 
 export function ResumeLink({ tile = false }: { tile?: boolean }) {
   return (
-    <a className={tile ? "tile-resume text-link" : "button button-outline"} download="Hussain-Malik-Resume.pdf" href={profile.resume}>
+    <a className={tile ? "tile-resume text-link" : "button button-outline"} download="Muhammad_Hussain_Malik_Resume.pdf" href={profile.resume}>
       <span>Download Resume</span>
       <ArrowDownToLine size={17} aria-hidden="true" />
     </a>
